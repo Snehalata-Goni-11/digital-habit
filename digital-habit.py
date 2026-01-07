@@ -39,9 +39,14 @@ def classify_habit(screen_time, sleep_hours, breaks):
         return "Healthy"
 
 if __name__ == "__main__":
-    screen_time = float(sys.argv[1])
-    sleep_hours = float(sys.argv[2])
-    breaks = int(sys.argv[3])
+    if len(sys.argv) == 4:
+        screen_time = float(sys.argv[1])
+        sleep_hours = float(sys.argv[2])
+        breaks = int(sys.argv[3])
+    else:
+        screen_time = float(input("Enter screen time: "))
+        sleep_hours = float(input("Enter sleep hours: "))
+        breaks = int(input("Enter breaks: "))
 
-    result = classify_habit(screen_time, sleep_hours, breaks)
-    print("Digital Habit Classification:", result)
+    print("Digital Habit Classification:",
+          classify_habit(screen_time, sleep_hours, breaks))
